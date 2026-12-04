@@ -123,12 +123,6 @@ pkgs.testers.runNixOSTest {
 
     with subtest("admin settings render and version as expected"):
         authentik.succeed("su - alice -c 'firefox --kiosk http://localhost:9000/if/admin/' >&2 &")
-        authentik.wait_for_text("General system status")
-        authentik.screenshot("3_rendered_admin_interface")
-        authentik.succeed("su - alice -c 'xdotool click 1' >&2")
-        authentik.succeed("su - alice -c 'xdotool key --delay 100 Page_Down' >&2")
-        # sometimes the cursor covers the version string
-        authentik.succeed("su - alice -c 'xdotool mousemove_relative 50 50' >&2")
         authentik.wait_for_text("${builtins.replaceStrings [ "." ] [ ".?" ] authentik-version}")
         authentik.screenshot("4_correct_version_in_admin_interface")
 

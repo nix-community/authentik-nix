@@ -3,6 +3,7 @@
   authentik-src,
   authentik-version,
   rustPlatform,
+  stdenv,
   authentikComponents,
   pkg-config,
   cacert,
@@ -80,5 +81,12 @@ rustPlatform.buildRustPackage {
 
   preBuild = ''
     ln -s ${authentikComponents.frontend}/dist web/dist
+  '' + lib.optionalString (stdenv.hostPlatform.system == "aarch64-linux") ''
+    # Keep local references within the AArch64 ADR range in the combined FIPS assembly.
+    cat >> .cargo/config.toml <<'EOF'
+
+    [profile.release.package.aws-lc-fips-sys]
+    opt-level = "s"
+    EOF
   '';
 }
