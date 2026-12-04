@@ -54,6 +54,7 @@ pkgs.testers.runNixOSTest {
         };
         imports = [
           nixosModules.default
+          (import ./check-dashboard.nix { inherit pkgs authentik-version; })
           "${modulesPath}/../tests/common/user-account.nix"
           "${modulesPath}/../tests/common/x11.nix"
         ];
@@ -120,10 +121,9 @@ pkgs.testers.runNixOSTest {
 
     with subtest("admin settings render and version as expected"):
         authentik.succeed("su - alice -c 'firefox --kiosk http://localhost:9000/if/admin/' >&2 &")
-        # The 2026.11 dashboard puts the workers and version cards in the top row.
-        authentik.wait_for_text("Workers")
+        authentik.wait_until_succeeds("su - alice -c 'check-authentik-dashboard workers'", timeout=120)
         authentik.screenshot("3_rendered_admin_interface")
-        authentik.wait_for_text("${builtins.replaceStrings [ "." ] [ ".?" ] authentik-version}")
+        authentik.wait_until_succeeds("su - alice -c 'check-authentik-dashboard version'", timeout=120)
         authentik.screenshot("4_correct_version_in_admin_interface")
 
     with subtest("nginx proxies to authentik"):
