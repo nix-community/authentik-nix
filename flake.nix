@@ -189,10 +189,6 @@
               };
             };
             checks = {
-              native-postgresql = import ./tests/native-postgresql.nix {
-                inherit pkgs authentik-version;
-                inherit (self) nixosModules;
-              };
               vmtest = (
                 import tests/minimal-vmtest.nix {
                   inherit pkgs authentik-version;

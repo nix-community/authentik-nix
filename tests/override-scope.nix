@@ -81,10 +81,7 @@ pkgs.testers.runNixOSTest {
 
         services.xserver.enable = true;
         test-support.displayManager.auto.user = "alice";
-        environment.systemPackages = with pkgs; [
-          firefox
-          xdotool
-        ];
+        environment.systemPackages = [ pkgs.firefox ];
       };
   };
 
@@ -123,6 +120,9 @@ pkgs.testers.runNixOSTest {
 
     with subtest("admin settings render and version as expected"):
         authentik.succeed("su - alice -c 'firefox --kiosk http://localhost:9000/if/admin/' >&2 &")
+        # The 2026.11 dashboard puts the workers and version cards in the top row.
+        authentik.wait_for_text("Workers")
+        authentik.screenshot("3_rendered_admin_interface")
         authentik.wait_for_text("${builtins.replaceStrings [ "." ] [ ".?" ] authentik-version}")
         authentik.screenshot("4_correct_version_in_admin_interface")
 
