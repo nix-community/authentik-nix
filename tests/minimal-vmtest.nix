@@ -13,6 +13,7 @@ pkgs.testers.runNixOSTest {
       };
       imports = [
         nixosModules.default
+        (import ./check-dashboard.nix { inherit pkgs authentik-version; })
         "${modulesPath}/../tests/common/user-account.nix"
         "${modulesPath}/../tests/common/x11.nix"
       ];
@@ -26,6 +27,9 @@ pkgs.testers.runNixOSTest {
         "f /etc/authentik.env 0700 root root - AUTHENTIK_SECRET_KEY=notastorepath"
       ];
 
+      # Exercise migrations on PostgreSQL 18 while override-scope covers the module default.
+      services.postgresql.package = pkgs.postgresql_18;
+
       services.authentik = {
         enable = true;
         environmentFile = "/etc/authentik.env";
@@ -37,10 +41,7 @@ pkgs.testers.runNixOSTest {
       };
 
       test-support.displayManager.auto.user = "alice";
-      environment.systemPackages = with pkgs; [
-        firefox
-        xdotool
-      ];
+      environment.systemPackages = [ pkgs.firefox ];
     };
   };
 
@@ -56,6 +57,7 @@ pkgs.testers.runNixOSTest {
     authentik.wait_for_unit("authentik.service")
     authentik.wait_for_open_port(9000)
     authentik.wait_until_succeeds("curl -fL http://localhost:9000/ >&2")
+    authentik.succeed("ak shell -c 'from authentik import authentik_version; assert authentik_version() == \"${authentik-version}\"'")
     authentik.wait_for_x()
 
     with subtest("Frontend renders"):
@@ -79,13 +81,9 @@ pkgs.testers.runNixOSTest {
 
     with subtest("admin settings render and version as expected"):
         authentik.succeed("su - alice -c 'firefox --kiosk http://localhost:9000/if/admin/' >&2 &")
-        authentik.wait_for_text("General system status")
+        authentik.wait_until_succeeds("su - alice -c 'check-authentik-dashboard workers'", timeout=120)
         authentik.screenshot("3_rendered_admin_interface")
-        authentik.succeed("su - alice -c 'xdotool click 1' >&2")
-        authentik.succeed("su - alice -c 'xdotool key --delay 100 Page_Down' >&2")
-        # sometimes the cursor covers the version string
-        authentik.succeed("su - alice -c 'xdotool mousemove_relative 50 50' >&2")
-        authentik.wait_for_text("${builtins.replaceStrings [ "." ] [ ".?" ] authentik-version}")
+        authentik.wait_until_succeeds("su - alice -c 'check-authentik-dashboard version'", timeout=120)
         authentik.screenshot("4_correct_version_in_admin_interface")
 
     with subtest("nginx proxies to authentik"):

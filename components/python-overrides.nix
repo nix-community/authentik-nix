@@ -1,6 +1,7 @@
 {
   lib,
   krb5,
+  heimdal,
   libpq,
   libxslt,
   libxml2,
@@ -32,7 +33,7 @@ let
           setuptools = [ ];
           cython = [ ];
         };
-        xmlsec.setuptools = [ ];
+        xmlsec = { setuptools = [ ]; setuptools-scm = [ ]; };
       };
       inherit (final) resolveBuildSystem;
     in
@@ -45,6 +46,15 @@ let
 
   # Fixes for dependencies with C libraries.
   buildFixes = final: prev: {
+    python-kadmin-rs = prev.python-kadmin-rs.overrideAttrs {
+      appendRunpaths = [ "${heimdal}/lib" "${krb5.lib}/lib" ];
+    };
+    # pyrad installs a different top-level docs/ directory in the same environment.
+    django-postgres-extra = prev.django-postgres-extra.overrideAttrs {
+      postFixup = ''
+        rm -r "$out/${python.sitePackages}/docs"
+      '';
+    };
     django-tenants = prev.django-tenants.overrideAttrs {
       /*
         Resolves

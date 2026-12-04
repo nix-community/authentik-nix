@@ -1,7 +1,6 @@
 {
   authentik-src,
   authentik-version,
-  authentikComponents,
   stdenvNoCC,
   pnpm_12,
   pnpmConfigHook,
@@ -29,16 +28,14 @@ stdenvNoCC.mkDerivation (finalAttrs: {
     inherit (finalAttrs) pname version src;
     inherit pnpm;
     fetcherVersion = 5;
-    hash = "sha256-b7zWY1iDqjfnlAWtPBefkhJzaZNl4H7eNHReXTauINc=";
+    hash = "sha256-ycxmAC96ep3fozfgtjTmLAP/7GQiVAWNKO+Agda5KqA=";
   };
 
   postPatch = ''
-    rm packages/client-ts
-    cp -rv --no-preserve=mode ${authentikComponents.client-ts} packages/client-ts
+    cp -rv --no-preserve=mode ${authentik-src}/packages ../
   '';
 
   preBuild = ''
-    cp -rv --no-preserve=mode ${authentik-src}/packages ../
     ln -sv ${authentik-src}/website ../website
     ln -sv ${authentik-src}/package.json ../
   '';
