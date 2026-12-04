@@ -6,6 +6,11 @@
   authentikComponents,
   pkg-config,
   cacert,
+  clang,
+  cmake,
+  go,
+  perl,
+  writableTmpDirAsHomeHook,
   aws-lc,
   python,
   zstd,
@@ -22,23 +27,31 @@ rustPlatform.buildRustPackage {
   strictDeps = true;
 
   env = {
+    AWS_LC_FIPS_SYS_HOST_CC = "clang";
+    CC = "clang";
+    CXX = "clang++";
+    CARGO_PROFILE_RELEASE_LTO = "thin";
     RUSTFLAGS = "--cfg tokio_unstable";
     PYO3_PYTHON = lib.getExe python;
 
     ZSTD_SYS_USE_PKG_CONFIG = "1";
   };
 
-  cargoPatches = [
-    ./drop_rust_fips.patch
-  ];
+  dontUseCmakeConfigure = true;
 
   patches = [
     ./revert-leftmost-x-forwarded-for.patch
   ];
 
-  cargoHash = "sha256-gSP501f7K2/8wkmLlKE/nrF9UAnBjEYpgd9Fst6CtUI=";
+  cargoHash = "sha256-JdOr4aG0BlD+38TTbw6oj80NqNWouQtEu77PSSWSfVw=";
   nativeBuildInputs = [
     pkg-config
+    clang
+    cmake
+    go
+    perl
+    rustPlatform.bindgenHook
+    writableTmpDirAsHomeHook
   ];
 
   buildInputs = [
