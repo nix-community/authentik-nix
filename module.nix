@@ -474,16 +474,25 @@ in
           enable = true;
           recommendedTlsSettings = true;
           recommendedProxySettings = true;
+          upstreams."authentik" = {
+            servers = {
+              "localhost:9443" = { };
+            };
+            extraConfig = ''
+              # Improve performance by keeping some connections alive.
+              keepalive 10;
+            '';
+          };
           virtualHosts.${cfg.nginx.host} = {
             inherit (cfg.nginx) enableACME;
             forceSSL = cfg.nginx.enableACME;
             locations = {
               "/" = {
-                proxyPass = "https://localhost:9443";
+                proxyPass = "https://authentik";
               };
               "/ws/" = {
                 proxyWebsockets = true;
-                proxyPass = "https://localhost:9443";
+                proxyPass = "https://authentik";
               };
               "/static/" = {
                 alias = "${cfg.authentikComponents.frontend}/";
