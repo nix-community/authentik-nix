@@ -3,16 +3,16 @@
     "authentik-src": {
       "flake": false,
       "locked": {
-        "lastModified": 1795625680,
-        "narHash": "sha256-O76dXzlBCc5L7Ewry7Kl2FRhYZ/GBw7O5JCKgLRVI6M=",
+        "lastModified": 1796308576,
+        "narHash": "sha256-gJ1X7xLwbergDwA04Csa3FSTPuVwWEkyW8RurjMKWnU=",
         "owner": "goauthentik",
         "repo": "authentik",
-        "rev": "37f6d5ecba4c29ad63bb60b1f0fe742560dcb050",
+        "rev": "0973e7e14c9c021f68d9bd30abea6dceb076a70a",
         "type": "github"
       },
       "original": {
         "owner": "goauthentik",
-        "ref": "version/2026.8.7",
+        "ref": "version/2026.11.0",
         "repo": "authentik",
         "type": "github"
       }

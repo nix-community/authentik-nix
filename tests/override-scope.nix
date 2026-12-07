@@ -54,6 +54,7 @@ pkgs.testers.runNixOSTest {
         };
         imports = [
           nixosModules.default
+          (import ./check-dashboard.nix { inherit pkgs authentik-version; })
           "${modulesPath}/../tests/common/user-account.nix"
           "${modulesPath}/../tests/common/x11.nix"
         ];
@@ -81,10 +82,7 @@ pkgs.testers.runNixOSTest {
 
         services.xserver.enable = true;
         test-support.displayManager.auto.user = "alice";
-        environment.systemPackages = with pkgs; [
-          firefox
-          xdotool
-        ];
+        environment.systemPackages = [ pkgs.firefox ];
       };
   };
 
@@ -123,13 +121,9 @@ pkgs.testers.runNixOSTest {
 
     with subtest("admin settings render and version as expected"):
         authentik.succeed("su - alice -c 'firefox --kiosk http://localhost:9000/if/admin/' >&2 &")
-        authentik.wait_for_text("General system status")
+        authentik.wait_until_succeeds("su - alice -c 'check-authentik-dashboard workers'", timeout=120)
         authentik.screenshot("3_rendered_admin_interface")
-        authentik.succeed("su - alice -c 'xdotool click 1' >&2")
-        authentik.succeed("su - alice -c 'xdotool key --delay 100 Page_Down' >&2")
-        # sometimes the cursor covers the version string
-        authentik.succeed("su - alice -c 'xdotool mousemove_relative 50 50' >&2")
-        authentik.wait_for_text("${builtins.replaceStrings [ "." ] [ ".?" ] authentik-version}")
+        authentik.wait_until_succeeds("su - alice -c 'check-authentik-dashboard version'", timeout=120)
         authentik.screenshot("4_correct_version_in_admin_interface")
 
     with subtest("nginx proxies to authentik"):
