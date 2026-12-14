@@ -18,6 +18,10 @@ linkFarm "authentik-static-workdir-deps" [
     path = "${patched-src}/authentik";
   }
   {
+    name = "manage.py";
+    path = "${authentik-src}/manage.py";
+  }
+  {
     name = "locale";
     path = "${authentik-src}/locale";
   }

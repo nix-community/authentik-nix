@@ -11,8 +11,6 @@
   zstd,
 }:
 
-# this adds a clang to the build environment, but it does not changes the compiler
-# cargo hands over to build scripts o crates: see AWS_LC_FIPS_SYS_HOST_CC
 rustPlatform.buildRustPackage {
   pname = "authentik-rust";
   version = authentik-version;
@@ -36,7 +34,7 @@ rustPlatform.buildRustPackage {
     ./revert-leftmost-x-forwarded-for.patch
   ];
 
-  cargoHash = "sha256-gSP501f7K2/8wkmLlKE/nrF9UAnBjEYpgd9Fst6CtUI=";
+  cargoHash = "sha256-lAwCfIOpDOiItSi88689VahQQYUF8t+lmlOu6siv1Oc=";
   nativeBuildInputs = [
     pkg-config
   ];

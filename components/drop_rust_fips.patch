@@ -1,12 +1,37 @@
-diff --git c/Cargo.lock w/Cargo.lock
-index f4bfff7e6b..18830aaf29 100644
---- c/Cargo.lock
-+++ w/Cargo.lock
-@@ -435,28 +435,12 @@ version = "1.5.0"
- source = "registry+https://github.com/rust-lang/crates.io-index"
+--- a/Cargo.toml
++++ b/Cargo.toml
+@@ -22,7 +22,7 @@
+ argh = "= 0.1.19"
+ askama = "= 0.16.1"
+ axum-server = { version = "= 0.9.2", features = ["tls-rustls-no-provider"] }
+-aws-lc-rs = { version = "= 1.19.0", features = ["fips"] }
++aws-lc-rs = { version = "= 1.19.0", features = [] }
+ axum = { version = "= 0.8.9", features = ["http2", "macros", "ws"] }
+ axum-extra = { version = "= 0.12.6", default-features = false, features = [
+   "cookie-signed",
+@@ -79,7 +79,6 @@
+ rand = "= 0.10.4"
+ rcgen = { version = "= 0.14.10", default-features = false, features = [
+   "aws_lc_rs",
+-  "fips",
+ ] }
+ regex = "= 1.13.2"
+ reqwest = { version = "= 0.13.5", features = [
+@@ -97,7 +96,7 @@
+   "query",
+   "rustls",
+ ] }
+-rustls = { version = "= 0.23.46", features = ["fips"] }
++rustls = { version = "= 0.23.46", features = [] }
+ sentry = { version = "= 0.49.6", default-features = false, features = [
+   "backtrace",
+   "contexts",
+--- a/Cargo.lock
++++ b/Cargo.lock
+@@ -385,27 +385,11 @@
  checksum = "c08606f8c3cbf4ce6ec8e28fb0014a2c086708fe954eaa885384a6165172e7e8"
  
--[[package]]
+ [[package]]
 -name = "aws-lc-fips-sys"
 -version = "0.14.2"
 -source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -21,21 +46,20 @@ index f4bfff7e6b..18830aaf29 100644
 - "regex",
 -]
 -
- [[package]]
+-[[package]]
  name = "aws-lc-rs"
- version = "1.18.1"
+ version = "1.19.0"
  source = "registry+https://github.com/rust-lang/crates.io-index"
- checksum = "b281d307588d634de920874890732659e2e7672f72b5e10e81badc1a8a83621e"
+ checksum = "048006790404103c488e6c5616b3e7e702a71292aadda08e8f7698a9e0d2eb53"
  dependencies = [
 - "aws-lc-fips-sys",
   "aws-lc-sys",
   "untrusted 0.7.1",
   "zeroize",
-@@ -626,26 +610,6 @@ dependencies = [
-  "serde",
+@@ -577,26 +561,6 @@
  ]
  
--[[package]]
+ [[package]]
 -name = "bindgen"
 -version = "0.72.1"
 -source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -55,14 +79,14 @@ index f4bfff7e6b..18830aaf29 100644
 - "syn 2.0.117",
 -]
 -
- [[package]]
- name = "bitflags"
- version = "1.3.2"
-@@ -754,15 +718,6 @@ version = "1.1.0"
+-[[package]]
+ name = "bit-vec"
+ version = "0.9.1"
  source = "registry+https://github.com/rust-lang/crates.io-index"
+@@ -714,15 +678,6 @@
  checksum = "6d43a04d8753f35258c91f8ec639f792891f748a1edbd759cf1dcea3382ad83c"
  
--[[package]]
+ [[package]]
 -name = "cexpr"
 -version = "0.6.0"
 -source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -71,14 +95,14 @@ index f4bfff7e6b..18830aaf29 100644
 - "nom",
 -]
 -
- [[package]]
+-[[package]]
  name = "cfg-if"
  version = "1.0.4"
-@@ -800,17 +755,6 @@ dependencies = [
-  "windows-link",
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+@@ -760,17 +715,6 @@
  ]
  
--[[package]]
+ [[package]]
 -name = "clang-sys"
 -version = "1.8.1"
 -source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -89,14 +113,14 @@ index f4bfff7e6b..18830aaf29 100644
 - "libloading",
 -]
 -
- [[package]]
- name = "clap"
- version = "4.6.4"
-@@ -2261,16 +2205,6 @@ version = "0.2.186"
+-[[package]]
+ name = "cmake"
+ version = "0.1.57"
  source = "registry+https://github.com/rust-lang/crates.io-index"
+@@ -2207,16 +2151,6 @@
  checksum = "68ab91017fe16c622486840e4c83c9a37afeff978bd239b5293d61ece587de66"
  
--[[package]]
+ [[package]]
 -name = "libloading"
 -version = "0.8.9"
 -source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -106,36 +130,7 @@ index f4bfff7e6b..18830aaf29 100644
 - "windows-link",
 -]
 -
- [[package]]
- name = "libsqlite3-sys"
- version = "0.30.1"
-diff --git c/Cargo.toml w/Cargo.toml
-index 3a31f5160c..8fd7309777 100644
---- c/Cargo.toml
-+++ w/Cargo.toml
-@@ -23,7 +23,7 @@ arc-swap = "= 1.9.2"
- argh = "= 0.1.19"
- askama = "= 0.16.0"
- axum-server = { version = "= 0.8.0", features = ["tls-rustls-no-provider"] }
--aws-lc-rs = { version = "= 1.18.1", features = ["fips"] }
-+aws-lc-rs = { version = "= 1.18.1", features = [] }
- axum = { version = "= 0.8.9", features = ["http2", "macros", "ws"] }
- axum-extra = { version = "= 0.12.6", default-features = false, features = [
-   "cookie-signed",
-@@ -78,7 +78,6 @@ pyo3-build-config = "= 0.29.0"
- rand = "= 0.10.2"
- rcgen = { version = "= 0.14.7", default-features = false, features = [
-   "aws_lc_rs",
--  "fips",
- ] }
- regex = "= 1.13.1"
- reqwest = { version = "= 0.13.4", features = [
-@@ -96,7 +95,7 @@ reqwest-middleware = { version = "= 0.5.2", features = [
-   "query",
-   "rustls",
- ] }
--rustls = { version = "= 0.23.46", features = ["fips"] }
-+rustls = { version = "= 0.23.46", features = [] }
- sentry = { version = "= 0.48.5", default-features = false, features = [
-   "backtrace",
-   "contexts",
+-[[package]]
+ name = "libredox"
+ version = "0.1.25"
+ source = "registry+https://github.com/rust-lang/crates.io-index"

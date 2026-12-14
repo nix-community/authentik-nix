@@ -319,7 +319,7 @@ in
               name = mkDefault "authentik";
               host = mkDefault "/run/postgresql";
             };
-            cert_discovery_dir = mkIf (cfg.nginx.enable && cfg.nginx.enableACME) "env://CREDENTIALS_DIRECTORY";
+            cert_discovery_dir = mkDefault (if cfg.nginx.enable && cfg.nginx.enableACME then "env://CREDENTIALS_DIRECTORY" else "/var/lib/authentik/certs");
             # the module's nginx connects over loopback; the upstream default also
             # trusts all RFC1918 ranges, so clients on a private network would be
             # skipped as proxies and their X-Forwarded-For entries believed
@@ -400,6 +400,7 @@ in
             before = [ "authentik.service" ];
             restartTriggers = [ config.environment.etc."authentik/config.yml".source ];
             preStart = ''
+              mkdir -p /var/lib/authentik/certs
               ln -svf ${config.services.authentik.authentikComponents.staticWorkdirDeps}/* /run/authentik/
             '';
             environment = mkMerge [
