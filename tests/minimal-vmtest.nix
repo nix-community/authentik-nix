@@ -39,7 +39,6 @@ pkgs.testers.runNixOSTest {
       test-support.displayManager.auto.user = "alice";
       environment.systemPackages = with pkgs; [
         firefox
-        xdotool
       ];
     };
   };
@@ -83,10 +82,6 @@ pkgs.testers.runNixOSTest {
         authentik.wait_until_succeeds("journalctl -u authentik.service | grep -q /api/v3/admin/system/")
         authentik.wait_for_text("General system status")
         authentik.screenshot("3_rendered_admin_interface")
-        authentik.succeed("su - alice -c 'xdotool click 1' >&2")
-        authentik.succeed("su - alice -c 'xdotool key --delay 100 Page_Down' >&2")
-        # sometimes the cursor covers the version string
-        authentik.succeed("su - alice -c 'xdotool mousemove_relative 50 50' >&2")
         authentik.wait_for_text("${builtins.replaceStrings [ "." ] [ ".?" ] authentik-version}")
         authentik.screenshot("4_correct_version_in_admin_interface")
 
