@@ -114,7 +114,7 @@
                   client-ts = final.callPackage ./components/client-ts.nix { };
                   frontend = final.callPackage ./components/frontend.nix { };
                   pythonEnv = final.callPackage ./components/pythonEnv.nix { };
-                  # server + outposts
+                  # ldap, rac and radius outposts
                   gopkgs = final.callPackage ./components/gopkgs.nix { };
                   rust = final.callPackage ./components/rust.nix { };
                   staticWorkdirDeps = final.callPackage ./components/staticWorkdirDeps.nix { };
