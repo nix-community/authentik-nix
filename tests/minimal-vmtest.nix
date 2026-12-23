@@ -79,6 +79,8 @@ pkgs.testers.runNixOSTest {
 
     with subtest("admin settings render and version as expected"):
         authentik.succeed("su - alice -c 'firefox --kiosk http://localhost:9000/if/admin/' >&2 &")
+        # wait for the admin interface to load
+        authentik.wait_until_succeeds("journalctl -u authentik.service | grep -q /api/v3/admin/system/")
         authentik.wait_for_text("General system status")
         authentik.screenshot("3_rendered_admin_interface")
         authentik.succeed("su - alice -c 'xdotool click 1' >&2")
