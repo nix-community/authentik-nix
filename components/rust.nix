@@ -36,7 +36,7 @@ rustPlatform.buildRustPackage {
     ./revert-leftmost-x-forwarded-for.patch
   ];
 
-  cargoHash = "sha256-gSP501f7K2/8wkmLlKE/nrF9UAnBjEYpgd9Fst6CtUI=";
+  cargoHash = "sha256-+FCEuO66hXWiMZEXl9PwMugzEDu6Dc6pKMtv7A96wo0=";
   nativeBuildInputs = [
     pkg-config
   ];
