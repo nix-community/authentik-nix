@@ -109,5 +109,19 @@ let
       }
     );
   };
+
+  # Fixes for dependencies installing the same files.
+  collisionFixes = _final: prev: {
+    # pyrad also installs a top-level docs/
+    django-postgres-extra = prev.django-postgres-extra.overrideAttrs {
+      postFixup = ''
+        rm -r $out/${python.sitePackages}/docs
+      '';
+    };
+  };
 in
-lib.composeExtensions buildSystemOverrides buildFixes
+lib.composeManyExtensions [
+  buildSystemOverrides
+  buildFixes
+  collisionFixes
+]
