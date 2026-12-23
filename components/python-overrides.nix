@@ -21,7 +21,6 @@ let
           setuptools = [ ];
           cython = [ ];
         };
-        django-tenants.setuptools = [ ];
         opencontainers.setuptools = [ ];
         djangorestframework.setuptools = [ ];
         psycopg-c = {
@@ -45,18 +44,6 @@ let
 
   # Fixes for dependencies with C libraries.
   buildFixes = final: prev: {
-    django-tenants = prev.django-tenants.overrideAttrs {
-      /*
-        Resolves
-
-         > FileCollisionError: Two or more packages are trying to provide the same file with different contents
-         >
-         >         Files: /nix/store/snsw4gij9l7pllphdskxqmr3y5a951aq-django-tenants-3.10.0/lib/python3.14/site-packages/docs/Makefile /nix/store/dxy56wp46sm8nqjfhmfswb5k5rcwrj6y-pyrad-2.5.4/lib/python3.14/site-packages/docs/Makefile
-      */
-      postFixup = ''
-        rm -r $out/${python.sitePackages}/docs
-      '';
-    };
     gssapi = prev.gssapi.overrideAttrs (
       {
         buildInputs ? [ ],
