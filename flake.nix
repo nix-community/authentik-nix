@@ -35,7 +35,7 @@
 
     authentik-src = {
       # change version string in outputs as well when updating
-      url = "github:goauthentik/authentik/version/2026.8.7";
+      url = "github:goauthentik/authentik/version/2026.11.1";
       flake = false;
     };
 
@@ -65,7 +65,7 @@
         ...
       }:
       let
-        authentik-version = "2026.8.7"; # to pass to the drvs of some components
+        authentik-version = "2026.11.1"; # to pass to the drvs of some components
       in
       {
         systems = import inputs.systems;
@@ -114,7 +114,7 @@
                   client-ts = final.callPackage ./components/client-ts.nix { };
                   frontend = final.callPackage ./components/frontend.nix { };
                   pythonEnv = final.callPackage ./components/pythonEnv.nix { };
-                  # server + outposts
+                  # ldap, rac and radius outposts
                   gopkgs = final.callPackage ./components/gopkgs.nix { };
                   rust = final.callPackage ./components/rust.nix { };
                   staticWorkdirDeps = final.callPackage ./components/staticWorkdirDeps.nix { };

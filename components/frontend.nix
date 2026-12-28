@@ -29,7 +29,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
     inherit (finalAttrs) pname version src;
     inherit pnpm;
     fetcherVersion = 5;
-    hash = "sha256-b7zWY1iDqjfnlAWtPBefkhJzaZNl4H7eNHReXTauINc=";
+    hash = "sha256-ycxmAC96ep3fozfgtjTmLAP/7GQiVAWNKO+Agda5KqA=";
   };
 
   postPatch = ''

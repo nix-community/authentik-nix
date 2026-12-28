@@ -4,7 +4,6 @@
   authentikComponents,
   buildGo127Module,
   lib,
-  makeWrapper,
   guacamole-server,
   stdenv,
   patches,
@@ -21,8 +20,6 @@ buildGo127Module {
   inherit patches;
   prePatch = ''
     sed -i"" -e 's,./web/dist/,${authentikComponents.frontend}/dist/,' web/static.go
-    sed -i"" -e 's,./web/dist/,${authentikComponents.frontend}/dist/,' internal/web/static.go
-    sed -i"" -e 's,./lifecycle/gunicorn.conf.py,${authentikComponents.staticWorkdirDeps}/lifecycle/gunicorn.conf.py,' internal/gounicorn/gounicorn.go
     mkdir packages
     cp --no-preserve=mode -vr ${generatedGoClient} packages/client-go
   '' + lib.optionalString guacamoleAvailable ''
@@ -55,31 +52,21 @@ buildGo127Module {
   outputs = [
     "out"
     "ldap"
-    "proxy"
     "radius"
   ] ++ lib.optionals guacamoleAvailable [
     "rac"
   ];
   subPackages = [
     "cmd/ldap"
-    "cmd/server"
-    "cmd/proxy"
     "cmd/radius"
   ] ++ lib.optionals guacamoleAvailable [
     "cmd/rac"
   ];
-  vendorHash = "sha256-iFcZo1ZeIAKu58/5YTNyN3H47jGdmD+pLcJCqEe50Zo=";
-  nativeBuildInputs = [ makeWrapper ];
+  vendorHash = "sha256-CuFKuv42Ad35cH/g3WkXKZJM42MnDy7DQhmRTrnFXfY=";
   doCheck = false;
   postInstall = ''
-    mv $out/bin/server $out/bin/authentik-server
-    ln -sf $out/bin/authentik-server $out/bin/server
-    wrapProgram $out/bin/authentik-server --prefix PATH : ${authentikComponents.pythonEnv}/bin
-    wrapProgram $out/bin/authentik-server --prefix PYTHONPATH : ${authentikComponents.staticWorkdirDeps}
-
-    mkdir -p $ldap/bin $proxy/bin $radius/bin
+    mkdir -p $ldap/bin $radius/bin
     mv $out/bin/ldap $ldap/bin/
-    mv $out/bin/proxy $proxy/bin/
     mv $out/bin/radius $radius/bin/
   '' + lib.optionalString guacamoleAvailable ''
     mkdir -p $rac/bin

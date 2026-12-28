@@ -557,7 +557,7 @@ in
             UMask = "0027";
             WorkingDirectory = "%t/authentik-proxy";
             DynamicUser = true;
-            ExecStart = "${config.services.authentik.authentikComponents.gopkgs.proxy}/bin/proxy";
+            ExecStart = "${config.services.authentik.authentikComponents.rust}/bin/authentik proxy";
             EnvironmentFile = mkIf (cfg.environmentFile != null) [ cfg.environmentFile ];
             Restart = "on-failure";
           };
